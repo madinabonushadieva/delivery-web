@@ -14,8 +14,8 @@ Kuryerlarni boshqarish uchun React ilovasi. Ro'yxatga olish, kirish va kuryerlar
 | React Router v6 | Sahifalar orasida navigatsiya |
 | Axios | HTTP so'rovlar (GET, POST, PUT, DELETE) |
 | Tailwind CSS v4 | Stillar |
-| Material UI v6 | Tugmalar (Button) |
-| shadcn/ui (Base UI) | O'chirish tasdiqi dialog oynasi |
+| Material UI v9 | Forma (TextField), Button, Alert, Snackbar — yagona `theme.js` orqali |
+| shadcn/ui (Base UI) | Dialog, Card, Badge, Input, Label, Skeleton |
 
 ---
 
@@ -50,7 +50,11 @@ cd delivery-web
 npm install
 ```
 
-**3. Ishga tushirish**
+**3. (ixtiyoriy) API manzili**
+
+`.env.example` ni `.env` ga nusxalang va `VITE_API_URL` ni o'zgartiring. Berilmasa demo backend ishlatiladi.
+
+**4. Ishga tushirish**
 
 ```bash
 npm run dev
@@ -67,6 +71,7 @@ Brauzerda oching: [http://localhost:5173](http://localhost:5173)
 | `/` | Bosh sahifa | Xizmat haqida ma'lumot |
 | `/couriers` | Kuryerlar | Ro'yxat ko'rish, qo'shish, tahrirlash, o'chirish |
 | `/login` | Kirish | Ro'yxatdan o'tish va tizimga kirish |
+| `*` | 404 | Topilmagan sahifa |
 
 ---
 
@@ -83,7 +88,9 @@ Bu amallar uchun tizimga kirish kerak:
 1. `/login` sahifasiga o'ting
 2. **Ro'yxatdan o'tish** yorlig'ini tanlang — ism, email va parol (kamida 6 belgi) kiriting
 3. Keyin **Kirish** yorlig'ida email va parol bilan kiring
-4. `/couriers` sahifasida forma va tugmalar paydo bo'ladi
+4. `/couriers` sahifasida **Yangi kuryer** tugmasi, **Tahrirlash** va **O'chirish** tugmalari paydo bo'ladi
+
+Forma maydonlari tekshiriladi (ism, email, telefon, transport). Muvaffaqiyatli amaldan keyin xabar (Snackbar) chiqadi. Sessiya tugasa (401) foydalanuvchi avtomatik chiqariladi.
 
 > O'chirish tugmasi bosilganda tasdiqlash oynasi chiqadi — tasodifiy o'chirishdan himoya.
 
@@ -93,10 +100,12 @@ Bu amallar uchun tizimga kirish kerak:
 
 ```
 src/
-├── api.js                  # fetch asosida login/register so'rovlari
-├── auth.jsx                # AuthContext — token saqlash
+├── api.js                  # yagona axios klient (token + 401 ni ushlash)
+├── auth.jsx                # AuthContext — token saqlash, sessiya tugashi
+├── theme.js                # Material UI temasi (ranglar index.css bilan bir xil)
 ├── services/
-│   └── courierService.js   # Axios bilan CRUD so'rovlari
+│   ├── courierService.js   # Kuryerlar CRUD
+│   └── authService.js      # login / register
 ├── pages/
 │   ├── Home.jsx
 │   ├── Couriers.jsx
@@ -104,13 +113,18 @@ src/
 └── components/
     ├── Navbar.jsx
     ├── Footer.jsx
-    ├── CourierCard.jsx     # Kuryer kartasi
-    ├── CourierForm.jsx     # Qo'shish/tahrirlash formasi
-    ├── DeleteDialog.jsx    # shadcn dialog — o'chirish tasdiqi
-    └── ui/                 # shadcn komponentlari
+    ├── CourierCard.jsx         # shadcn Card + Badge, MUI Button
+    ├── CourierFormDialog.jsx   # Qo'shish/tahrirlash (MUI TextField + validatsiya)
+    ├── DeleteDialog.jsx        # O'chirish tasdiqi
+    └── ui/                     # shadcn komponentlari (button, dialog, card, badge, input, label, skeleton)
 ```
 
 ---
+
+## Stillash qoidalari
+
+- Ranglar faqat `src/index.css` dagi CSS o'zgaruvchilarida (`--brand`, `--night` ...) — Tailwind (`bg-brand`), shadcn (`--primary`) va MUI (`theme.js`) bir xil paletdan foydalanadi.
+- MUI stillari `mui` CSS layerida, shuning uchun Tailwind klasslari ularni `!important`siz bosib o'ta oladi.
 
 ## Build (ishlab chiqarish versiyasi)
 

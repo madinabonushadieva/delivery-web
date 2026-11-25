@@ -1,28 +1,13 @@
-import axios from 'axios'
+import { http } from '../api.js'
 
-const API = 'https://delivery-api-c2y8.onrender.com/couriers'
-
-export const getCouriers = () => {
-    return axios.get(API)
+export const getCouriers = async () => {
+    const { data } = await http.get('/couriers')
+    return Array.isArray(data) ? data : []
 }
 
-export const createCourier = (courier) => {
-    const token = localStorage.getItem('token')
-    return axios.post(API, courier, {
-        headers: { Authorization: `Bearer ${token}` },
-    })
-}
+export const createCourier = async (courier) => (await http.post('/couriers', courier)).data
 
-export const updateCourier = (id, courier) => {
-    const token = localStorage.getItem('token')
-    return axios.put(`${API}/${id}`, courier, {
-        headers: { Authorization: `Bearer ${token}` },
-    })
-}
+export const updateCourier = async (id, courier) =>
+    (await http.put(`/couriers/${id}`, courier)).data
 
-export const deleteCourier = (id) => {
-    const token = localStorage.getItem('token')
-    return axios.delete(`${API}/${id}`, {
-        headers: { Authorization: `Bearer ${token}` },
-    })
-}
+export const deleteCourier = async (id) => (await http.delete(`/couriers/${id}`)).data

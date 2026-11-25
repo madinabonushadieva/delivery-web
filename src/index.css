@@ -1,84 +1,93 @@
+/* MUI stillari Tailwind utility klasslaridan oldin turishi uchun layer tartibi */
+@layer theme, base, mui, components, utilities;
+
 @import 'tailwindcss';
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
 @custom-variant dark (&:is(.dark *));
 
-@theme inline {
-    --font-sans: 'Poppins', sans-serif;
-    --color-background: oklch(1 0 0);
-    --color-foreground: oklch(0.145 0 0);
-    --color-card: oklch(1 0 0);
-    --color-card-foreground: oklch(0.145 0 0);
-    --color-popover: oklch(1 0 0);
-    --color-popover-foreground: oklch(0.145 0 0);
-    --color-primary: oklch(0.205 0 0);
-    --color-primary-foreground: oklch(0.985 0 0);
-    --color-secondary: oklch(0.97 0 0);
-    --color-secondary-foreground: oklch(0.205 0 0);
-    --color-muted-bg: oklch(0.97 0 0);
-    --color-muted-fg: oklch(0.556 0 0);
-    --color-accent: oklch(0.97 0 0);
-    --color-accent-foreground: oklch(0.205 0 0);
-    --color-destructive: oklch(0.577 0.245 27.325);
-    --color-border: oklch(0.922 0 0);
-    --color-input: oklch(0.922 0 0);
-    --color-ring: oklch(0.708 0 0);
-    --radius-sm: calc(0.625rem * 0.6);
-    --radius-md: calc(0.625rem * 0.8);
-    --radius-lg: 0.625rem;
-    --radius-xl: calc(0.625rem * 1.4);
-    --radius-2xl: calc(0.625rem * 1.8);
-    --radius-3xl: calc(0.625rem * 2.2);
-    --radius-4xl: calc(0.625rem * 2.6);
-    /* Project colors */
-    --color-brand: #ff6b1a;
-    --color-brand-dark: #e55a0d;
-    --color-brand-deep: #c94c08;
-    --color-night: #1d1206;
-    --color-sand: #cbb9a7;
-    --color-cream: #fffaf5;
-    --color-line: #f0e4d8;
-    --color-soft: #ffe9db;
-    --color-tint: #fff3ea;
-    --color-ink: #3a3a4f;
-    --color-muted: #7a7a90;
-}
-
+/* ── Yagona rang manbai: shadcn tokenlari ham, MUI temasi ham shu o'zgaruvchilardan foydalanadi ── */
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --radius: 0.625rem;
+    --brand: #ff6b1a;
+    --brand-dark: #e55a0d;
+    --brand-deep: #c94c08;
+    --night: #1d1206;
+    --sand: #cbb9a7;
+    --cream: #fffaf5;
+    --line: #f0e4d8;
+    --soft: #ffe9db;
+    --tint: #fff3ea;
+    --ink: #3a3a4f;
+    --subtle: #7a7a90;
+
+    /* shadcn/ui tokenlari — loyiha brendiga ulangan */
+    --background: var(--cream);
+    --foreground: var(--ink);
+    --card: #ffffff;
+    --card-foreground: var(--ink);
+    --popover: #ffffff;
+    --popover-foreground: var(--ink);
+    --primary: var(--brand);
+    --primary-foreground: #ffffff;
+    --secondary: var(--soft);
+    --secondary-foreground: var(--brand-deep);
+    --muted: var(--tint);
+    --muted-foreground: var(--subtle);
+    --accent: var(--soft);
+    --accent-foreground: var(--brand-deep);
+    --destructive: #e53935;
+    --border: var(--line);
+    --input: var(--line);
+    --ring: var(--brand);
+    --radius: 0.75rem;
 }
 
-@layer base {
-    body {
-        font-family: 'Poppins', sans-serif;
-        background-color: #fffaf5;
-        color: #3a3a4f;
-        line-height: 1.6;
-    }
+@theme inline {
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
 
-    ::selection {
-        background-color: #ff6b1a;
-        color: #fff;
-    }
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+
+    /* loyiha ranglari: bg-brand, text-night, border-line ... */
+    --color-brand: var(--brand);
+    --color-brand-dark: var(--brand-dark);
+    --color-brand-deep: var(--brand-deep);
+    --color-night: var(--night);
+    --color-sand: var(--sand);
+    --color-cream: var(--cream);
+    --color-line: var(--line);
+    --color-soft: var(--soft);
+    --color-tint: var(--tint);
+    --color-ink: var(--ink);
+    --color-subtle: var(--subtle);
+
+    --animate-bob: bob 3s ease-in-out infinite;
+    --animate-progress: progress-pulse 2.5s ease-in-out infinite alternate;
 }
 
 @keyframes bob {
@@ -91,21 +100,20 @@
     50% { width: 78%; }
 }
 
-.animate-bob {
-    animation: bob 3s ease-in-out infinite;
-}
-.animate-bob-1 {
-    animation: bob 3s ease-in-out infinite;
-    animation-delay: 0.3s;
-}
-.animate-bob-2 {
-    animation: bob 3s ease-in-out infinite;
-    animation-delay: 0.8s;
-}
-.animate-bob-3 {
-    animation: bob 3s ease-in-out infinite;
-    animation-delay: 1.2s;
-}
-.progress-bar-anim {
-    animation: progress-pulse 2.5s ease-in-out infinite alternate;
+@layer base {
+    body {
+        @apply bg-background font-sans leading-relaxed text-foreground antialiased;
+    }
+
+    ::selection {
+        @apply bg-brand text-white;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
 }

@@ -1,9 +1,24 @@
-import { useState, useEffect } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import Button from '@mui/material/Button'
+import Alert from '@mui/material/Alert'
+import Snackbar from '@mui/material/Snackbar'
+import { Lock, Plus, RefreshCw, Search, Users } from 'lucide-react'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Skeleton } from '@/components/ui/skeleton'
+import { VEHICLES } from '@/lib/vehicles'
 import { useAuth } from '../auth.jsx'
-import { getCouriers, createCourier, updateCourier, deleteCourier } from '../services/courierService.js'
-import CourierForm from '../components/CourierForm.jsx'
+import { errorText } from '../api.js'
+import {
+    getCouriers,
+    createCourier,
+    updateCourier,
+    deleteCourier,
+} from '../services/courierService.js'
+import PageBanner from '../components/PageBanner.jsx'
 import CourierCard from '../components/CourierCard.jsx'
+import CourierFormDialog from '../components/CourierFormDialog.jsx'
 
 function Couriers() {
     const { token } = useAuth()
@@ -11,111 +26,63 @@ function Couriers() {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
     const [search, setSearch] = useState('')
-    const [fullname, setFullname] = useState('')
-    const [email, setEmail] = useState('')
-    const [phone, setPhone] = useState('')
     const [vehicle, setVehicle] = useState('')
-    const [editingId, setEditingId] = useState(null)
+    const [form, setForm] = useState({ open: false, courier: null })
+    const [toast, setToast] = useState('')
 
-    async function fetchCouriers() {
+    const load = useCallback(async () => {
+        setError('')
         try {
-            const response = await getCouriers()
-            setCouriers(Array.isArray(response.data) ? response.data : [])
-        } catch (error) {
-            setError(error.response?.data?.message || error.message)
+            setCouriers(await getCouriers())
+        } catch (err) {
+            setError(errorText(err))
         } finally {
             setLoading(false)
         }
-    }
-
-    useEffect(() => {
-        fetchCouriers()
     }, [])
 
-    function resetForm() {
-        setFullname('')
-        setEmail('')
-        setPhone('')
-        setVehicle('')
-        setEditingId(null)
-    }
+    useEffect(() => {
+        load()
+    }, [load])
 
-    async function handleSubmit(e) {
-        e.preventDefault()
-        setError('')
-        try {
-            const courier = { fullname, email, phone, vehicle }
-            if (editingId) {
-                await updateCourier(editingId, courier)
-            } else {
-                await createCourier(courier)
-            }
-            await fetchCouriers()
-            resetForm()
-        } catch (error) {
-            setError(error.response?.data?.message || error.message)
+    // CREATE / UPDATE — xatolik formaga qaytadi (formada ko'rsatiladi)
+    async function handleSave(values) {
+        if (form.courier) {
+            await updateCourier(form.courier._id, values)
+        } else {
+            await createCourier(values)
         }
+        const wasEditing = !!form.courier
+        setForm({ open: false, courier: null })
+        setToast(wasEditing ? 'Kuryer yangilandi' : "Kuryer qo'shildi")
+        await load()
     }
 
-    function editCourier(courier) {
-        setFullname(courier.fullname)
-        setEmail(courier.email)
-        setPhone(courier.phone)
-        setVehicle(courier.vehicle)
-        setEditingId(courier._id)
-    }
-
+    // DELETE — xatolik tasdiq dialogida ko'rsatiladi
     async function handleDelete(id) {
-        setError('')
-        try {
-            await deleteCourier(id)
-            setCouriers((prev) => prev.filter((c) => c._id !== id))
-        } catch (error) {
-            setError(error.response?.data?.message || error.message)
-        }
+        await deleteCourier(id)
+        setCouriers((prev) => prev.filter((c) => c._id !== id))
+        setToast("Kuryer o'chirildi")
     }
 
-    const filtered = couriers.filter((c) =>
-        c.fullname.toLowerCase().includes(search.toLowerCase())
-    )
+    const filtered = useMemo(() => {
+        const q = search.trim().toLowerCase()
+        return couriers.filter(
+            (c) =>
+                (!q || (c.fullname || '').toLowerCase().includes(q)) &&
+                (!vehicle || (c.vehicle || '').toLowerCase() === vehicle)
+        )
+    }, [couriers, search, vehicle])
 
     return (
         <div className="min-h-screen bg-cream">
-            {/* sarlavha banner */}
-            <div className="bg-night py-14">
-                <div className="mx-auto max-w-[1200px] px-5">
-                    <span className="mb-3 inline-block rounded-full bg-brand/10 px-4 py-1 text-sm font-semibold text-brand">
-                        Jamoa
-                    </span>
-                    <h1 className="text-4xl font-extrabold text-white lg:text-5xl">
-                        Kuryerlarimiz
-                    </h1>
-                    <p className="mt-2 text-sand">
-                        Yukingizni olib boradigan ishonchli jamoa.
-                    </p>
-                </div>
-            </div>
+            <PageBanner badge="Jamoa" title="Kuryerlarimiz" text="Yukingizni olib boradigan ishonchli jamoa." />
 
             <div className="mx-auto max-w-[1200px] px-5 py-10">
-
-                {/* forma yoki xabar */}
-                {token ? (
-                    <CourierForm
-                        fullname={fullname}
-                        setFullname={setFullname}
-                        email={email}
-                        setEmail={setEmail}
-                        phone={phone}
-                        setPhone={setPhone}
-                        vehicle={vehicle}
-                        setVehicle={setVehicle}
-                        handleSubmit={handleSubmit}
-                        editingId={editingId}
-                    />
-                ) : (
+                {!token && (
                     <div className="mb-8 flex items-center gap-3 rounded-2xl border border-line bg-white px-5 py-4">
-                        <span className="text-2xl">🔒</span>
-                        <p className="text-sm text-muted">
+                        <Lock className="size-5 text-brand" />
+                        <p className="text-sm text-subtle">
                             Qo'shish, tahrirlash va o'chirish uchun{' '}
                             <Link to="/login" className="font-semibold text-brand hover:underline">
                                 tizimga kiring
@@ -125,55 +92,130 @@ function Couriers() {
                     </div>
                 )}
 
-                {/* qidiruv va hisoblagich */}
-                <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                    <input
-                        className="w-full max-w-[360px] rounded-xl border-2 border-line bg-white px-4 py-3 font-sans text-[15px] text-ink outline-none transition-colors focus:border-brand"
-                        type="text"
-                        placeholder="🔍 Ism bo'yicha qidirish..."
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                    />
-                    {!loading && (
-                        <span className="text-sm text-muted">
-                            {filtered.length} ta kuryer topildi
-                        </span>
-                    )}
+                <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end">
+                    <div className="grid w-full gap-1.5 lg:max-w-[360px]">
+                        <Label htmlFor="search">Qidirish</Label>
+                        <div className="relative">
+                            <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-subtle" />
+                            <Input
+                                id="search"
+                                type="search"
+                                className="pl-10"
+                                placeholder="Ism bo'yicha qidirish..."
+                                value={search}
+                                onChange={(e) => setSearch(e.target.value)}
+                            />
+                        </div>
+                    </div>
+
+                    <div className="grid w-full gap-1.5 sm:max-w-[220px]">
+                        <Label htmlFor="vehicle-filter">Transport</Label>
+                        <select
+                            id="vehicle-filter"
+                            value={vehicle}
+                            onChange={(e) => setVehicle(e.target.value)}
+                            className="h-11 rounded-xl border-2 border-input bg-white px-3 text-[15px] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/20"
+                        >
+                            <option value="">Barchasi</option>
+                            {VEHICLES.map((v) => (
+                                <option key={v.value} value={v.value}>
+                                    {v.label}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div className="flex flex-1 items-center justify-between gap-4 lg:justify-end">
+                        {!loading && !error && (
+                            <span className="text-sm text-subtle" aria-live="polite">
+                                {filtered.length} ta kuryer topildi
+                            </span>
+                        )}
+                        {token && (
+                            <Button
+                                variant="contained"
+                                startIcon={<Plus className="size-4" />}
+                                onClick={() => setForm({ open: true, courier: null })}
+                            >
+                                Yangi kuryer
+                            </Button>
+                        )}
+                    </div>
                 </div>
 
-                {/* holatlar */}
                 {loading && (
-                    <div className="flex items-center gap-3 rounded-2xl border border-line bg-white px-5 py-4">
-                        <div className="h-5 w-5 animate-spin rounded-full border-2 border-brand border-t-transparent" />
-                        <p className="text-sm text-muted">
-                            Kuryerlar yuklanmoqda... (server uyg'onmoqda, biroz sabr)
+                    <>
+                        <p className="mb-4 text-sm text-subtle">
+                            Kuryerlar yuklanmoqda... (server uyg'onayotgan bo'lishi mumkin, biroz sabr)
                         </p>
-                    </div>
+                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true">
+                            {Array.from({ length: 6 }, (_, i) => (
+                                <Skeleton key={i} className="h-[210px] rounded-2xl" />
+                            ))}
+                        </div>
+                    </>
                 )}
+
                 {error && (
-                    <div className="mb-6 rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-600">
+                    <Alert
+                        severity="error"
+                        className="mb-6"
+                        action={
+                            <Button
+                                color="inherit"
+                                size="small"
+                                startIcon={<RefreshCw className="size-4" />}
+                                onClick={() => {
+                                    setLoading(true)
+                                    load()
+                                }}
+                            >
+                                Qayta urinish
+                            </Button>
+                        }
+                    >
                         {error}
-                    </div>
+                    </Alert>
                 )}
+
                 {!loading && !error && filtered.length === 0 && (
-                    <div className="rounded-2xl border border-line bg-white px-5 py-10 text-center text-muted">
-                        <div className="mb-2 text-5xl">🔍</div>
+                    <div className="rounded-2xl border border-line bg-white px-5 py-12 text-center text-subtle">
+                        <Users className="mx-auto mb-3 size-10 text-sand" />
                         <p>Kuryer topilmadi.</p>
                     </div>
                 )}
 
-                {/* grid */}
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                    {filtered.map((c) => (
-                        <CourierCard
-                            key={c._id}
-                            courier={c}
-                            editCourier={token ? editCourier : undefined}
-                            deleteCourier={token ? handleDelete : undefined}
-                        />
-                    ))}
-                </div>
+                {!loading && (
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                        {filtered.map((c) => (
+                            <CourierCard
+                                key={c._id}
+                                courier={c}
+                                onEdit={token ? (courier) => setForm({ open: true, courier }) : undefined}
+                                onDelete={token ? handleDelete : undefined}
+                            />
+                        ))}
+                    </div>
+                )}
             </div>
+
+            <CourierFormDialog
+                open={form.open}
+                courier={form.courier}
+                onOpenChange={(open) => setForm((f) => ({ ...f, open }))}
+                onSubmit={handleSave}
+            />
+
+            <Snackbar
+                open={!!toast}
+                autoHideDuration={3000}
+                onClose={() => setToast('')}
+                anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+            >
+                <Alert severity="success" variant="filled" onClose={() => setToast('')}>
+                    {toast}
+                </Alert>
+            </Snackbar>
         </div>
     )
 }

@@ -1,20 +1,33 @@
+import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
+import CircularProgress from '@mui/material/CircularProgress'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
-import Home from './pages/Home.jsx'
-import Couriers from './pages/Couriers.jsx'
-import Login from './pages/Login.jsx'
+
+const Home = lazy(() => import('./pages/Home.jsx'))
+const Couriers = lazy(() => import('./pages/Couriers.jsx'))
+const Login = lazy(() => import('./pages/Login.jsx'))
+const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 
 function App() {
     return (
         <>
             <Navbar />
             <main>
-                <Routes>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/couriers" element={<Couriers />} />
-                    <Route path="/login" element={<Login />} />
-                </Routes>
+                <Suspense
+                    fallback={
+                        <div className="flex min-h-[60vh] items-center justify-center">
+                            <CircularProgress />
+                        </div>
+                    }
+                >
+                    <Routes>
+                        <Route path="/" element={<Home />} />
+                        <Route path="/couriers" element={<Couriers />} />
+                        <Route path="/login" element={<Login />} />
+                        <Route path="*" element={<NotFound />} />
+                    </Routes>
+                </Suspense>
             </main>
             <Footer />
         </>

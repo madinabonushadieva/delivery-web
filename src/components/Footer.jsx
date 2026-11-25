@@ -1,50 +1,41 @@
 import { Link } from 'react-router-dom'
+import { Mail, MapPin, Phone } from 'lucide-react'
+import Logo from './Logo.jsx'
+
+const pages = [
+    { to: '/', label: 'Bosh sahifa' },
+    { to: '/couriers', label: 'Kuryerlar' },
+    { to: '/login', label: 'Kirish' },
+]
+
+const headingCls = 'mb-4 text-sm font-bold uppercase tracking-wider text-white'
 
 function Footer() {
     return (
         <footer className="border-t border-white/10 bg-night">
             <div className="mx-auto grid max-w-[1200px] gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
-
                 <div>
-                    <div className="flex items-center gap-2.5">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-xl">
-                            🛵
-                        </span>
-                        <span className="text-xl font-extrabold tracking-tight text-white">Delivery</span>
-                    </div>
+                    <Logo textClassName="text-white" />
                     <p className="mt-4 text-sm leading-relaxed text-sand">
-                        O'zbekistondagi eng tez yetkazish xizmati. Siz kutasiz, biz
-                        yetkazamiz.
+                        O'zbekistondagi eng tez yetkazish xizmati. Siz kutasiz, biz yetkazamiz.
                     </p>
                 </div>
 
                 <div>
-                    <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">
-                        Sahifalar
-                    </h4>
+                    <h4 className={headingCls}>Sahifalar</h4>
                     <ul className="space-y-2.5 text-sm">
-                        <li>
-                            <Link to="/" className="text-sand transition-colors hover:text-brand">
-                                Bosh sahifa
-                            </Link>
-                        </li>
-                        <li>
-                            <Link to="/couriers" className="text-sand transition-colors hover:text-brand">
-                                Kuryerlar
-                            </Link>
-                        </li>
-                        <li>
-                            <Link to="/login" className="text-sand transition-colors hover:text-brand">
-                                Kirish
-                            </Link>
-                        </li>
+                        {pages.map((p) => (
+                            <li key={p.to}>
+                                <Link to={p.to} className="text-sand transition-colors hover:text-brand">
+                                    {p.label}
+                                </Link>
+                            </li>
+                        ))}
                     </ul>
                 </div>
 
                 <div>
-                    <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">
-                        Xizmatlar
-                    </h4>
+                    <h4 className={headingCls}>Xizmatlar</h4>
                     <ul className="space-y-2.5 text-sm text-sand">
                         <li>Tez yetkazish</li>
                         <li>Kuryer xizmati</li>
@@ -53,19 +44,17 @@ function Footer() {
                 </div>
 
                 <div>
-                    <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">
-                        Aloqa
-                    </h4>
+                    <h4 className={headingCls}>Aloqa</h4>
                     <ul className="space-y-2.5 text-sm text-sand">
-                        <li>📞 +998 90 123 45 67</li>
-                        <li>✉️ info@delivery.uz</li>
-                        <li>📍 Toshkent, O'zbekiston</li>
+                        <li className="flex items-center gap-2"><Phone className="size-4" /> +998 90 123 45 67</li>
+                        <li className="flex items-center gap-2"><Mail className="size-4" /> info@delivery.uz</li>
+                        <li className="flex items-center gap-2"><MapPin className="size-4" /> Toshkent, O'zbekiston</li>
                     </ul>
                 </div>
             </div>
 
             <div className="border-t border-white/10 py-6 text-center text-sm text-sand/70">
-                © 2026 Delivery. Barcha huquqlar himoyalangan.
+                © {new Date().getFullYear()} Delivery. Barcha huquqlar himoyalangan.
             </div>
         </footer>
     )

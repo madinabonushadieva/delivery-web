@@ -1,5 +1,8 @@
 import { useState } from 'react'
 import Button from '@mui/material/Button'
+import Alert from '@mui/material/Alert'
+import CircularProgress from '@mui/material/CircularProgress'
+import { Trash2 } from 'lucide-react'
 import {
     Dialog,
     DialogContent,
@@ -8,89 +11,79 @@ import {
     DialogDescription,
     DialogFooter,
 } from '@/components/ui/dialog'
+import { errorText } from '../api.js'
 
 function DeleteDialog({ courierName, onConfirm }) {
     const [open, setOpen] = useState(false)
+    const [busy, setBusy] = useState(false)
+    const [error, setError] = useState('')
 
-    const handleConfirm = () => {
-        setOpen(false)
-        onConfirm()
+    const handleOpenChange = (value) => {
+        if (busy) return
+        setOpen(value)
+        if (!value) setError('')
+    }
+
+    const handleConfirm = async () => {
+        setBusy(true)
+        setError('')
+        try {
+            await onConfirm()
+            setOpen(false)
+        } catch (err) {
+            setError(errorText(err))
+        } finally {
+            setBusy(false)
+        }
     }
 
     return (
         <>
             <Button
                 variant="outlined"
+                color="error"
                 fullWidth
-                sx={{
-                    borderRadius: '10px',
-                    fontFamily: 'Poppins, sans-serif',
-                    fontWeight: 600,
-                    fontSize: '13px',
-                    textTransform: 'none',
-                    px: 2.5,
-                    py: 0.6,
-                    color: '#ff6b1a',
-                    borderColor: '#ff6b1a',
-                    '&:hover': {
-                        background: '#ff6b1a',
-                        color: '#fff',
-                        borderColor: '#ff6b1a',
-                    },
-                }}
+                size="small"
+                startIcon={<Trash2 className="size-4" />}
                 onClick={() => setOpen(true)}
             >
                 O'chirish
             </Button>
 
-            <Dialog open={open} onOpenChange={setOpen}>
-                <DialogContent showCloseButton={false} className="max-w-sm">
+            <Dialog open={open} onOpenChange={handleOpenChange}>
+                <DialogContent showCloseButton={false} className="p-6 sm:max-w-sm">
                     <DialogHeader>
-                        <div className="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-full bg-red-100 text-3xl">
-                            🗑️
+                        <div className="mx-auto mb-2 flex size-14 items-center justify-center rounded-full bg-destructive/10 text-destructive">
+                            <Trash2 className="size-7" />
                         </div>
                         <DialogTitle className="text-center text-lg font-bold text-night">
                             Kuryerni o'chirish
                         </DialogTitle>
-                        <DialogDescription className="text-center text-sm text-muted">
-                            <span className="font-semibold text-ink">{courierName}</span> ni
-                            ro'yxatdan o'chirmoqchimisiz? Bu amalni qaytarib bo'lmaydi.
+                        <DialogDescription className="text-center">
+                            <b className="text-ink">{courierName}</b> ro'yxatdan butunlay o'chiriladi.
+                            Bu amalni qaytarib bo'lmaydi.
                         </DialogDescription>
                     </DialogHeader>
-                    <DialogFooter className="mt-2 flex-row justify-center gap-3 border-t-0 bg-transparent p-0">
+
+                    {error && <Alert severity="error">{error}</Alert>}
+
+                    <DialogFooter className="-mx-6 -mb-6 flex-row justify-center gap-3 rounded-b-2xl px-6 py-4">
                         <Button
                             variant="outlined"
-                            onClick={() => setOpen(false)}
-                            sx={{
-                                flex: 1,
-                                borderRadius: '10px',
-                                fontFamily: 'Poppins, sans-serif',
-                                fontWeight: 600,
-                                fontSize: '14px',
-                                textTransform: 'none',
-                                py: 1.25,
-                                color: '#7a7a90',
-                                borderColor: '#f0e4d8',
-                                '&:hover': { background: '#f0e4d8', borderColor: '#f0e4d8', color: '#3a3a4f' },
-                            }}
+                            color="inherit"
+                            className="flex-1 text-subtle"
+                            disabled={busy}
+                            onClick={() => handleOpenChange(false)}
                         >
                             Bekor qilish
                         </Button>
                         <Button
                             variant="contained"
+                            color="error"
+                            className="flex-1"
+                            disabled={busy}
                             onClick={handleConfirm}
-                            sx={{
-                                flex: 1,
-                                borderRadius: '10px',
-                                fontFamily: 'Poppins, sans-serif',
-                                fontWeight: 600,
-                                fontSize: '14px',
-                                textTransform: 'none',
-                                py: 1.25,
-                                background: '#e53935',
-                                boxShadow: 'none',
-                                '&:hover': { background: '#c62828', boxShadow: 'none' },
-                            }}
+                            startIcon={busy ? <CircularProgress size={16} color="inherit" /> : null}
                         >
                             Ha, o'chirish
                         </Button>
