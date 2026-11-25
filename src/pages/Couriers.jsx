@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { useAuth } from '../auth.jsx'
 import { getCouriers, createCourier, updateCourier, deleteCourier } from '../services/courierService.js'
 import CourierForm from '../components/CourierForm.jsx'
@@ -79,11 +80,25 @@ function Couriers() {
     )
 
     return (
-        <section className="section">
-            <div className="container">
-                <h1 className="page-title">Kuryerlarimiz</h1>
-                <p className="page-sub">Yukingizni olib boradigan odamlar shular.</p>
+        <div className="min-h-screen bg-cream">
+            {/* sarlavha banner */}
+            <div className="bg-night py-14">
+                <div className="mx-auto max-w-[1200px] px-5">
+                    <span className="mb-3 inline-block rounded-full bg-brand/10 px-4 py-1 text-sm font-semibold text-brand">
+                        Jamoa
+                    </span>
+                    <h1 className="text-4xl font-extrabold text-white lg:text-5xl">
+                        Kuryerlarimiz
+                    </h1>
+                    <p className="mt-2 text-sand">
+                        Yukingizni olib boradigan ishonchli jamoa.
+                    </p>
+                </div>
+            </div>
 
+            <div className="mx-auto max-w-[1200px] px-5 py-10">
+
+                {/* forma yoki xabar */}
                 {token ? (
                     <CourierForm
                         fullname={fullname}
@@ -98,30 +113,57 @@ function Couriers() {
                         editingId={editingId}
                     />
                 ) : (
-                    <p className="info">
-                        Qo‘shish, tahrirlash va o‘chirish uchun avval tizimga kiring.
-                    </p>
+                    <div className="mb-8 flex items-center gap-3 rounded-2xl border border-line bg-white px-5 py-4">
+                        <span className="text-2xl">🔒</span>
+                        <p className="text-sm text-muted">
+                            Qo'shish, tahrirlash va o'chirish uchun{' '}
+                            <Link to="/login" className="font-semibold text-brand hover:underline">
+                                tizimga kiring
+                            </Link>
+                            .
+                        </p>
+                    </div>
                 )}
 
-                <input
-                    className="input search"
-                    type="text"
-                    placeholder="🔍 Ism bo‘yicha qidirish..."
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                />
+                {/* qidiruv va hisoblagich */}
+                <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <input
+                        className="w-full max-w-[360px] rounded-xl border-2 border-line bg-white px-4 py-3 font-sans text-[15px] text-ink outline-none transition-colors focus:border-brand"
+                        type="text"
+                        placeholder="🔍 Ism bo'yicha qidirish..."
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                    />
+                    {!loading && (
+                        <span className="text-sm text-muted">
+                            {filtered.length} ta kuryer topildi
+                        </span>
+                    )}
+                </div>
 
+                {/* holatlar */}
                 {loading && (
-                    <p className="info">
-                        Kuryerlar yo‘lda... (server uyg‘onmoqda, biroz sabr)
-                    </p>
+                    <div className="flex items-center gap-3 rounded-2xl border border-line bg-white px-5 py-4">
+                        <div className="h-5 w-5 animate-spin rounded-full border-2 border-brand border-t-transparent" />
+                        <p className="text-sm text-muted">
+                            Kuryerlar yuklanmoqda... (server uyg'onmoqda, biroz sabr)
+                        </p>
+                    </div>
                 )}
-                {error && <p className="info error">{error}</p>}
+                {error && (
+                    <div className="mb-6 rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-600">
+                        {error}
+                    </div>
+                )}
                 {!loading && !error && filtered.length === 0 && (
-                    <p className="info">Kuryer topilmadi.</p>
+                    <div className="rounded-2xl border border-line bg-white px-5 py-10 text-center text-muted">
+                        <div className="mb-2 text-5xl">🔍</div>
+                        <p>Kuryer topilmadi.</p>
+                    </div>
                 )}
 
-                <div className="grid grid-3">
+                {/* grid */}
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     {filtered.map((c) => (
                         <CourierCard
                             key={c._id}
@@ -132,7 +174,7 @@ function Couriers() {
                     ))}
                 </div>
             </div>
-        </section>
+        </div>
     )
 }
 
