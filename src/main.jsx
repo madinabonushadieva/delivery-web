@@ -6,11 +6,11 @@ import GlobalStyles from '@mui/material/GlobalStyles'
 import { AuthProvider } from './auth.jsx'
 import App from './App.jsx'
 import theme from './theme.js'
+import './i18n/index.js'
 import './index.css'
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
-        {/* enableCssLayer: MUI stillari `mui` layerga tushadi, Tailwind utility klasslari ularni bemalol bosib o'ta oladi */}
         <StyledEngineProvider enableCssLayer>
             <GlobalStyles styles="@layer theme, base, mui, components, utilities;" />
             <ThemeProvider theme={theme}>

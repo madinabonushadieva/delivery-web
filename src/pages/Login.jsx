@@ -7,11 +7,13 @@ import IconButton from '@mui/material/IconButton'
 import InputAdornment from '@mui/material/InputAdornment'
 import CircularProgress from '@mui/material/CircularProgress'
 import { Bike, Eye, EyeOff } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { login, register } from '../services/authService.js'
 import { errorText } from '../api.js'
 import { useAuth } from '../auth.jsx'
 
 function Login() {
+    const { t } = useTranslation()
     const [isRegister, setIsRegister] = useState(false)
     const [fullname, setFullname] = useState('')
     const [email, setEmail] = useState('')
@@ -40,7 +42,7 @@ function Login() {
         try {
             if (isRegister) {
                 await register({ fullname: fullname.trim(), email: email.trim(), password })
-                setSuccess("Ro'yxatdan o'tdingiz! Endi tizimga kiring.")
+                setSuccess(t('login.registered'))
                 setIsRegister(false)
                 setPassword('')
             } else {
@@ -64,10 +66,10 @@ function Login() {
                     </div>
                     <div>
                         <h1 className="text-2xl font-extrabold text-night">
-                            {isRegister ? "Ro'yxatdan o'tish" : 'Xush kelibsiz'}
+                            {isRegister ? t('login.registerTitle') : t('login.welcome')}
                         </h1>
                         <p className="text-sm text-subtle">
-                            {isRegister ? 'Hisob yarating va xizmatdan foydalaning' : 'Hisobingizga kiring'}
+                            {isRegister ? t('login.registerSub') : t('login.welcomeSub')}
                         </p>
                     </div>
                 </div>
@@ -75,8 +77,8 @@ function Login() {
                 <form className="grid gap-4" onSubmit={handleSubmit}>
                     {isRegister && (
                         <TextField
-                            label="To'liq ism"
-                            placeholder="Ism Familiya"
+                            label={t('login.fullname')}
+                            placeholder={t('login.fullnamePh')}
                             value={fullname}
                             onChange={(e) => setFullname(e.target.value)}
                             required
@@ -84,18 +86,18 @@ function Login() {
                         />
                     )}
                     <TextField
-                        label="Email"
+                        label={t('login.email')}
                         type="email"
-                        placeholder="email@example.com"
+                        placeholder={t('login.emailPh')}
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
                         autoComplete="email"
                     />
                     <TextField
-                        label="Parol"
+                        label={t('login.password')}
                         type={showPassword ? 'text' : 'password'}
-                        placeholder="Kamida 6 belgi"
+                        placeholder={t('login.passwordPh')}
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
@@ -108,7 +110,7 @@ function Login() {
                                         <IconButton
                                             edge="end"
                                             size="small"
-                                            aria-label={showPassword ? 'Parolni yashirish' : "Parolni ko'rsatish"}
+                                            aria-label={showPassword ? t('login.hidePassword') : t('login.showPassword')}
                                             onClick={() => setShowPassword((s) => !s)}
                                         >
                                             {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
@@ -130,18 +132,22 @@ function Login() {
                         disabled={loading}
                         startIcon={loading ? <CircularProgress size={18} color="inherit" /> : null}
                     >
-                        {loading ? 'Kuting...' : isRegister ? "Ro'yxatdan o'tish" : 'Kirish'}
+                        {loading
+                            ? t('login.loading')
+                            : isRegister
+                            ? t('login.registerBtn')
+                            : t('login.loginBtn')}
                     </Button>
                 </form>
 
                 <p className="mt-5 text-center text-sm text-subtle">
-                    {isRegister ? 'Allaqachon hisobingiz bormi?' : "Hisobingiz yo'qmi?"}{' '}
+                    {isRegister ? t('login.haveAccount') : t('login.noAccount')}{' '}
                     <button
                         type="button"
                         onClick={switchMode}
                         className="cursor-pointer font-semibold text-brand hover:text-brand-dark"
                     >
-                        {isRegister ? 'Kirish' : "Ro'yxatdan o'tish"}
+                        {isRegister ? t('login.loginBtn') : t('login.registerBtn')}
                     </button>
                 </p>
             </div>

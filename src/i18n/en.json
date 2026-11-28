@@ -1,0 +1,166 @@
+{
+    "nav": {
+        "home": "Home",
+        "couriers": "Couriers",
+        "login": "Sign in",
+        "logout": "Sign out",
+        "menuOpen": "Open menu",
+        "menuClose": "Close menu",
+        "mainMenu": "Main menu",
+        "mobileMenu": "Mobile menu",
+        "language": "Language"
+    },
+    "footer": {
+        "desc": "The fastest delivery service in Uzbekistan. You wait — we deliver.",
+        "pages": "Pages",
+        "services": "Services",
+        "contact": "Contact",
+        "fast": "Fast delivery",
+        "courier": "Courier service",
+        "support": "24/7 support",
+        "rights": "All rights reserved."
+    },
+    "home": {
+        "heroBadge": "Uzbekistan's #1 delivery service",
+        "heroTitle1": "Fast, safe and",
+        "heroTitle2": "reliable delivery",
+        "heroText": "From a small parcel to a big load. Our couriers are on the way — you just carry on with your day.",
+        "viewCouriers": "View couriers",
+        "createAccount": "Create account",
+        "trackingTitle": "Live tracking",
+        "trackingStatus": "On the way",
+        "trackingDeliveries": "230 deliveries",
+        "trackingCollecting": "Collecting",
+        "trackingEta": "~12 min",
+        "trackingDelivered": "Delivered",
+        "trackingDistance": "Distance",
+        "trackingTime": "Time",
+        "stats": [
+            { "value": "12,000+", "label": "Delivered orders" },
+            { "value": "98%", "label": "Happy customers" },
+            { "value": "45 min", "label": "Average delivery" },
+            { "value": "24/7", "label": "Working hours" }
+        ],
+        "whyBadge": "Why us?",
+        "whyTitle": "Our advantages",
+        "services": [
+            {
+                "title": "Ultra fast",
+                "text": "To your door in 45 minutes. No waiting around."
+            },
+            {
+                "title": "Safe & intact",
+                "text": "Every load is insured. What you hand over is what gets delivered."
+            },
+            {
+                "title": "Anywhere",
+                "text": "Any address in the city. We'll find the rest ourselves."
+            },
+            {
+                "title": "Live updates",
+                "text": "SMS and push notifications about your order status."
+            }
+        ],
+        "howBadge": "Process",
+        "howTitle": "How it works?",
+        "steps": [
+            {
+                "title": "Place your order",
+                "text": "Specify what you need, from where and to where."
+            },
+            {
+                "title": "Courier on the way",
+                "text": "The nearest rated courier picks up your order."
+            },
+            {
+                "title": "Open the door",
+                "text": "Track in real time. Phone rings — it's here."
+            }
+        ],
+        "ctaTitle": "Ready to order?",
+        "ctaText": "Sign up now and get 20% off your first delivery.",
+        "ctaBtn": "Sign up for free"
+    },
+    "login": {
+        "welcome": "Welcome",
+        "welcomeSub": "Sign in to your account",
+        "registerTitle": "Sign up",
+        "registerSub": "Create an account and use the service",
+        "fullname": "Full name",
+        "fullnamePh": "Name Surname",
+        "email": "Email",
+        "emailPh": "email@example.com",
+        "password": "Password",
+        "passwordPh": "At least 6 characters",
+        "showPassword": "Show password",
+        "hidePassword": "Hide password",
+        "loading": "Please wait...",
+        "loginBtn": "Sign in",
+        "registerBtn": "Sign up",
+        "registered": "You're registered! Now sign in.",
+        "haveAccount": "Already have an account?",
+        "noAccount": "No account?"
+    },
+    "couriers": {
+        "badge": "Team",
+        "title": "Our couriers",
+        "text": "A reliable team that carries your load.",
+        "loginRequired": "To add, edit and delete, <link>sign in</link> first.",
+        "searchLabel": "Search",
+        "searchPh": "Search by name...",
+        "vehicleFilter": "Vehicle",
+        "all": "All",
+        "found": "{{count}} couriers found",
+        "new": "New courier",
+        "loading": "Loading couriers... (the server may be waking up, a little patience)",
+        "retry": "Retry",
+        "empty": "No couriers found.",
+        "created": "Courier added",
+        "updated": "Courier updated",
+        "deleted": "Courier deleted"
+    },
+    "card": {
+        "edit": "Edit",
+        "delete": "Delete"
+    },
+    "form": {
+        "addTitle": "Add courier",
+        "addDesc": "All fields are required.",
+        "editTitle": "Edit courier",
+        "editDesc": "Change the details and update.",
+        "fullname": "Full name",
+        "fullnamePh": "Name Surname",
+        "email": "Email",
+        "emailPh": "email@example.com",
+        "phone": "Phone",
+        "phonePh": "+998 90 000 00 00",
+        "vehicle": "Vehicle",
+        "selectVehicle": "Select a vehicle",
+        "cancel": "Cancel",
+        "save": "Add",
+        "update": "Update",
+        "errName": "Name must be at least 2 characters",
+        "errEmail": "Invalid email",
+        "errPhone": "Invalid phone number",
+        "errVehicle": "Select a vehicle"
+    },
+    "delete": {
+        "title": "Delete courier",
+        "text": "<b>{{name}}</b> will be permanently removed from the list. This cannot be undone.",
+        "cancel": "Cancel",
+        "confirm": "Yes, delete"
+    },
+    "notfound": {
+        "title": "Page not found",
+        "text": "The page you're looking for doesn't exist or has been moved.",
+        "back": "Back to home"
+    },
+    "vehicle": {
+        "bike": "Bicycle",
+        "scooter": "Scooter",
+        "motorcycle": "Motorcycle",
+        "car": "Car",
+        "foot": "On foot",
+        "unknown": "Unknown"
+    }
+}

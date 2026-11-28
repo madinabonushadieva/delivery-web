@@ -1,5 +1,6 @@
 import Button from '@mui/material/Button'
 import { Mail, Pencil, Phone } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { getVehicle } from '@/lib/vehicles'
@@ -7,6 +8,7 @@ import { cn } from '@/lib/utils'
 import DeleteDialog from './DeleteDialog.jsx'
 
 function CourierCard({ courier, onEdit, onDelete }) {
+    const { t } = useTranslation()
     const vehicle = getVehicle(courier.vehicle)
     const VehicleIcon = vehicle.icon
     const initial = (courier.fullname || '?').charAt(0).toUpperCase()
@@ -20,7 +22,7 @@ function CourierCard({ courier, onEdit, onDelete }) {
                 <div className="min-w-0 space-y-1">
                     <CardTitle>{courier.fullname}</CardTitle>
                     <Badge className={cn(vehicle.badge)}>
-                        <VehicleIcon /> {vehicle.label}
+                        <VehicleIcon className="size-3" /> {t(vehicle.labelKey)}
                     </Badge>
                 </div>
             </CardHeader>
@@ -47,7 +49,7 @@ function CourierCard({ courier, onEdit, onDelete }) {
                             startIcon={<Pencil className="size-4" />}
                             onClick={() => onEdit(courier)}
                         >
-                            Tahrirlash
+                            {t('card.edit')}
                         </Button>
                     )}
                     {onDelete && (

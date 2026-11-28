@@ -13,30 +13,20 @@ import {
     Star,
     Zap,
 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
-const stats = [
-    { value: '12 000+', label: 'Yetkazilgan buyurtma' },
-    { value: '98%', label: 'Mamnun mijozlar' },
-    { value: '45 daqiqa', label: "O'rtacha yetkazish" },
-    { value: '24/7', label: 'Ishlash vaqti' },
-]
-
-const services = [
-    { icon: Zap, title: 'Ultra tez', text: '45 daqiqada eshigingizgacha. Buyurtma kutib charchatmaydi.' },
-    { icon: ShieldCheck, title: 'Xavfsiz va butun', text: "Har bir yuk sug'urtalangan. Nima bersangiz, shu holatda topshiramiz." },
-    { icon: MapPin, title: 'Hamma joyga', text: "Shahar bo'ylab istalgan manzil. Qolganini o'zimiz topamiz." },
-    { icon: MessageCircle, title: 'Jonli aloqa', text: 'Buyurtma holati haqida SMS va push-xabarnomalar.' },
-]
-
-const steps = [
-    { n: '01', title: 'Buyurtma bering', text: 'Nima kerakligini, qayerdan va qayerga ekanini belgilang.' },
-    { n: '02', title: "Kuryer yo'lga chiqdi", text: 'Eng yaqin, baholangan kuryer buyurtmani qabul qiladi.' },
-    { n: '03', title: 'Eshikni oching', text: "Haqiqiy vaqtda kuzating. Qo'ng'iroq bo'ldi — keldi." },
-]
-
-const sectionBadge = 'mb-3 inline-block rounded-full px-4 py-1 text-sm font-semibold text-brand'
+const serviceIcons = [Zap, ShieldCheck, MapPin, MessageCircle]
+const stepNums = ['01', '02', '03']
 
 function Home() {
+    const { t } = useTranslation()
+
+    const stats = t('home.stats', { returnObjects: true })
+    const services = t('home.services', { returnObjects: true })
+    const steps = t('home.steps', { returnObjects: true })
+
+    const sectionBadge = 'mb-3 inline-block rounded-full px-4 py-1 text-sm font-semibold text-brand'
+
     return (
         <>
             {/* HERO */}
@@ -47,21 +37,20 @@ function Home() {
                 <div className="relative mx-auto grid max-w-[1200px] items-center gap-12 px-5 lg:grid-cols-[1.1fr_0.9fr]">
                     <div>
                         <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-sm font-semibold text-brand">
-                            <Rocket className="size-4" /> O'zbekiston №1 yetkazish xizmati
+                            <Rocket className="size-4" /> {t('home.heroBadge')}
                         </span>
                         <h1 className="mb-5 text-5xl font-extrabold leading-[1.1] tracking-tight text-white lg:text-6xl">
-                            Tez, xavfsiz va <br />
+                            {t('home.heroTitle1')} <br />
                             <span className="bg-gradient-to-r from-brand to-orange-400 bg-clip-text text-transparent">
-                                ishonchli yetkazish
+                                {t('home.heroTitle2')}
                             </span>
                         </h1>
                         <p className="mb-8 max-w-[480px] text-lg leading-relaxed text-sand">
-                            Kichik paketdan katta yukkacha. Kuryerlarimiz yo'lda — siz esa o'z ishingiz
-                            bilan band bo'laveringiz.
+                            {t('home.heroText')}
                         </p>
                         <div className="flex flex-wrap gap-3">
                             <Button component={Link} to="/couriers" variant="contained" size="large">
-                                Kuryerlarni ko'rish
+                                {t('home.viewCouriers')}
                             </Button>
                             <Button
                                 component={Link}
@@ -70,7 +59,7 @@ function Home() {
                                 size="large"
                                 className="border-brand text-brand hover:bg-brand hover:text-white"
                             >
-                                Hisob ochish
+                                {t('home.createAccount')}
                             </Button>
                         </div>
                     </div>
@@ -79,10 +68,10 @@ function Home() {
                     <div className="relative flex justify-center">
                         <div className="w-[300px] animate-bob rounded-3xl bg-white/5 p-6 shadow-2xl ring-1 ring-white/10 backdrop-blur-sm">
                             <div className="mb-5 flex items-center justify-between">
-                                <span className="text-sm font-semibold text-white">Jonli kuzatuv</span>
+                                <span className="text-sm font-semibold text-white">{t('home.trackingTitle')}</span>
                                 <span className="flex items-center gap-1.5 rounded-full bg-green-500/20 px-2.5 py-1 text-xs font-semibold text-green-400">
                                     <span className="size-1.5 rounded-full bg-green-400" />
-                                    Yo'lda
+                                    {t('home.trackingStatus')}
                                 </span>
                             </div>
 
@@ -93,7 +82,7 @@ function Home() {
                                 <div>
                                     <p className="font-semibold text-white">Ali Valiyev</p>
                                     <p className="flex items-center gap-1 text-xs text-sand">
-                                        <Star className="size-3 fill-brand text-brand" /> 4.9 · 230 yetkazish
+                                        <Star className="size-3 fill-brand text-brand" /> 4.9 · {t('home.trackingDeliveries')}
                                     </p>
                                 </div>
                             </div>
@@ -102,19 +91,19 @@ function Home() {
                                 <div className="h-full animate-progress rounded-full bg-gradient-to-r from-brand to-orange-400" />
                             </div>
                             <div className="flex justify-between text-xs text-sand">
-                                <span>Yig'ilmoqda</span>
-                                <span className="font-medium text-white">~12 daqiqa</span>
-                                <span>Yetkazildi</span>
+                                <span>{t('home.trackingCollecting')}</span>
+                                <span className="font-medium text-white">{t('home.trackingEta')}</span>
+                                <span>{t('home.trackingDelivered')}</span>
                             </div>
 
                             <div className="mt-5 grid grid-cols-2 gap-2.5">
                                 <div className="rounded-xl bg-white/10 p-3 text-center">
                                     <p className="text-lg font-bold text-white">3.2 km</p>
-                                    <p className="text-xs text-sand">Masofa</p>
+                                    <p className="text-xs text-sand">{t('home.trackingDistance')}</p>
                                 </div>
                                 <div className="rounded-xl bg-white/10 p-3 text-center">
                                     <p className="text-lg font-bold text-white">12 min</p>
-                                    <p className="text-xs text-sand">Vaqt</p>
+                                    <p className="text-xs text-sand">{t('home.trackingTime')}</p>
                                 </div>
                             </div>
                         </div>
@@ -142,24 +131,27 @@ function Home() {
             <section className="py-20">
                 <div className="mx-auto max-w-[1200px] px-5">
                     <div className="mb-12 text-center">
-                        <span className={`${sectionBadge} bg-soft`}>Nima uchun biz?</span>
+                        <span className={`${sectionBadge} bg-soft`}>{t('home.whyBadge')}</span>
                         <h2 className="text-4xl font-extrabold tracking-tight text-night">
-                            Bizning afzalliklarimiz
+                            {t('home.whyTitle')}
                         </h2>
                     </div>
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                        {services.map(({ icon: Icon, title, text }) => (
-                            <div
-                                key={title}
-                                className="group rounded-2xl border border-line bg-white p-7 transition-all duration-300 hover:-translate-y-2 hover:border-brand/30 hover:shadow-xl hover:shadow-brand/10"
-                            >
-                                <div className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-soft text-brand transition-all duration-300 group-hover:bg-brand group-hover:text-white group-hover:shadow-lg">
-                                    <Icon className="size-7" />
+                        {services.map((s, i) => {
+                            const Icon = serviceIcons[i]
+                            return (
+                                <div
+                                    key={s.title}
+                                    className="group rounded-2xl border border-line bg-white p-7 transition-all duration-300 hover:-translate-y-2 hover:border-brand/30 hover:shadow-xl hover:shadow-brand/10"
+                                >
+                                    <div className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-soft text-brand transition-all duration-300 group-hover:bg-brand group-hover:text-white group-hover:shadow-lg">
+                                        <Icon className="size-7" />
+                                    </div>
+                                    <h3 className="mb-2 text-lg font-bold text-night">{s.title}</h3>
+                                    <p className="text-sm leading-relaxed text-subtle">{s.text}</p>
                                 </div>
-                                <h3 className="mb-2 text-lg font-bold text-night">{title}</h3>
-                                <p className="text-sm leading-relaxed text-subtle">{text}</p>
-                            </div>
-                        ))}
+                            )
+                        })}
                     </div>
                 </div>
             </section>
@@ -168,16 +160,18 @@ function Home() {
             <section className="bg-night py-20">
                 <div className="mx-auto max-w-[1200px] px-5">
                     <div className="mb-12 text-center">
-                        <span className={`${sectionBadge} bg-brand/10`}>Jarayon</span>
-                        <h2 className="text-4xl font-extrabold tracking-tight text-white">Qanday ishlaydi?</h2>
+                        <span className={`${sectionBadge} bg-brand/10`}>{t('home.howBadge')}</span>
+                        <h2 className="text-4xl font-extrabold tracking-tight text-white">
+                            {t('home.howTitle')}
+                        </h2>
                     </div>
                     <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                         {steps.map((s, i) => (
-                            <div key={s.n} className="relative rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm">
+                            <div key={stepNums[i]} className="relative rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm">
                                 {i < steps.length - 1 && (
                                     <ArrowRight className="absolute -right-4 top-1/2 hidden size-6 -translate-y-1/2 text-brand/50 md:block" aria-hidden />
                                 )}
-                                <span className="mb-4 block text-5xl font-extrabold text-brand/20">{s.n}</span>
+                                <span className="mb-4 block text-5xl font-extrabold text-brand/20">{stepNums[i]}</span>
                                 <h3 className="mb-2 text-xl font-bold text-white">{s.title}</h3>
                                 <p className="text-sm leading-relaxed text-sand">{s.text}</p>
                             </div>
@@ -189,10 +183,8 @@ function Home() {
             {/* CTA */}
             <section className="bg-gradient-to-r from-brand to-brand-dark py-16">
                 <div className="mx-auto max-w-[1200px] px-5 text-center">
-                    <h2 className="mb-3 text-4xl font-extrabold text-white">Buyurtma berishga tayyormisiz?</h2>
-                    <p className="mb-8 text-lg text-white/80">
-                        Hoziroq ro'yxatdan o'ting va birinchi yetkazishda 20% chegirma oling.
-                    </p>
+                    <h2 className="mb-3 text-4xl font-extrabold text-white">{t('home.ctaTitle')}</h2>
+                    <p className="mb-8 text-lg text-white/80">{t('home.ctaText')}</p>
                     <Button
                         component={Link}
                         to="/login"
@@ -201,7 +193,7 @@ function Home() {
                         endIcon={<ArrowRight className="size-5" />}
                         className="bg-white text-brand shadow-xl hover:bg-tint"
                     >
-                        Bepul ro'yxatdan o'tish
+                        {t('home.ctaBtn')}
                     </Button>
                 </div>
             </section>

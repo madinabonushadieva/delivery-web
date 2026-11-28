@@ -2,19 +2,48 @@ import { useState } from 'react'
 import { NavLink, Link, useNavigate } from 'react-router-dom'
 import Button from '@mui/material/Button'
 import { LogOut, Menu, X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useAuth } from '../auth.jsx'
+import { setLanguage } from '../i18n/index.js'
 import { cn } from '@/lib/utils'
 import Logo from './Logo.jsx'
 
-const links = [
-    { to: '/', label: 'Bosh sahifa', end: true },
-    { to: '/couriers', label: 'Kuryerlar' },
+const LANGS = [
+    { code: 'uz', label: "O'z" },
+    { code: 'ru', label: 'Ru' },
+    { code: 'en', label: 'En' },
 ]
 
-const linkClass = ({ isActive }) =>
-    cn('text-[15px] font-medium transition-colors hover:text-brand', isActive ? 'text-brand' : 'text-ink')
+function LangSwitcher() {
+    const { i18n } = useTranslation()
+    return (
+        <div className="flex items-center gap-1">
+            {LANGS.map((l, idx) => (
+                <span key={l.code} className="flex items-center gap-1">
+                    <button
+                        type="button"
+                        onClick={() => setLanguage(l.code)}
+                        className={cn(
+                            'cursor-pointer text-[13px] font-semibold transition-colors',
+                            i18n.language === l.code
+                                ? 'text-brand'
+                                : 'text-muted-foreground hover:text-brand'
+                        )}
+                        aria-pressed={i18n.language === l.code}
+                    >
+                        {l.label}
+                    </button>
+                    {idx < LANGS.length - 1 && (
+                        <span className="text-xs text-line">|</span>
+                    )}
+                </span>
+            ))}
+        </div>
+    )
+}
 
 function Navbar() {
+    const { t } = useTranslation()
     const { token, logout } = useAuth()
     const navigate = useNavigate()
     const [open, setOpen] = useState(false)
@@ -25,13 +54,21 @@ function Navbar() {
         navigate('/')
     }
 
+    const links = [
+        { to: '/', label: t('nav.home'), end: true },
+        { to: '/couriers', label: t('nav.couriers') },
+    ]
+
+    const linkClass = ({ isActive }) =>
+        cn('text-[15px] font-medium transition-colors hover:text-brand', isActive ? 'text-brand' : 'text-ink')
+
     const authButton = token ? (
         <Button variant="outlined" onClick={handleLogout} startIcon={<LogOut className="size-4" />}>
-            Chiqish
+            {t('nav.logout')}
         </Button>
     ) : (
         <Button variant="contained" component={Link} to="/login" onClick={() => setOpen(false)}>
-            Kirish
+            {t('nav.login')}
         </Button>
     )
 
@@ -40,7 +77,7 @@ function Navbar() {
             <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5">
                 <Logo />
 
-                <nav className="hidden items-center gap-8 md:flex" aria-label="Asosiy menyu">
+                <nav className="hidden items-center gap-8 md:flex" aria-label={t('nav.mainMenu')}>
                     {links.map((l) => (
                         <NavLink key={l.to} to={l.to} end={l.end} className={linkClass}>
                             {l.label}
@@ -48,13 +85,16 @@ function Navbar() {
                     ))}
                 </nav>
 
-                <div className="hidden md:flex">{authButton}</div>
+                <div className="hidden items-center gap-4 md:flex">
+                    <LangSwitcher />
+                    {authButton}
+                </div>
 
                 <button
                     type="button"
                     className="cursor-pointer text-night md:hidden"
                     onClick={() => setOpen((o) => !o)}
-                    aria-label={open ? 'Menyuni yopish' : 'Menyuni ochish'}
+                    aria-label={open ? t('nav.menuClose') : t('nav.menuOpen')}
                     aria-expanded={open}
                 >
                     {open ? <X className="size-6" /> : <Menu className="size-6" />}
@@ -63,12 +103,15 @@ function Navbar() {
 
             {open && (
                 <div className="border-t border-line bg-white px-5 pb-5 pt-3 md:hidden">
-                    <nav className="flex flex-col gap-3" aria-label="Mobil menyu">
+                    <nav className="flex flex-col gap-3" aria-label={t('nav.mobileMenu')}>
                         {links.map((l) => (
                             <NavLink key={l.to} to={l.to} end={l.end} className={linkClass} onClick={() => setOpen(false)}>
                                 {l.label}
                             </NavLink>
                         ))}
+                        <div className="mt-2">
+                            <LangSwitcher />
+                        </div>
                         <div className="mt-1 [&>*]:w-full">{authButton}</div>
                     </nav>
                 </div>

@@ -3,6 +3,7 @@ import Button from '@mui/material/Button'
 import TextField from '@mui/material/TextField'
 import Alert from '@mui/material/Alert'
 import CircularProgress from '@mui/material/CircularProgress'
+import { useTranslation } from 'react-i18next'
 import {
     Dialog,
     DialogContent,
@@ -15,17 +16,17 @@ import { errorText } from '../api.js'
 
 const EMPTY = { fullname: '', email: '', phone: '', vehicle: '' }
 
-function validate(v) {
+function validate(v, t) {
     const errors = {}
-    if (v.fullname.trim().length < 2) errors.fullname = "Ism kamida 2 ta belgi bo'lsin"
-    if (!/^\S+@\S+\.\S+$/.test(v.email.trim())) errors.email = "Email noto'g'ri"
-    if (!/^\+?[0-9\s()-]{9,17}$/.test(v.phone.trim())) errors.phone = "Telefon raqami noto'g'ri"
-    if (!v.vehicle) errors.vehicle = 'Transport turini tanlang'
+    if (v.fullname.trim().length < 2) errors.fullname = t('form.errName')
+    if (!/^\S+@\S+\.\S+$/.test(v.email.trim())) errors.email = t('form.errEmail')
+    if (!/^\+?[0-9\s()-]{9,17}$/.test(v.phone.trim())) errors.phone = t('form.errPhone')
+    if (!v.vehicle) errors.vehicle = t('form.errVehicle')
     return errors
 }
 
-/** Dialog yopilganda DialogContent unmount bo'ladi, shuning uchun forma holati o'zi tozalanadi. */
 function CourierForm({ courier, onSubmit, onCancel }) {
+    const { t } = useTranslation()
     const [values, setValues] = useState(() =>
         courier
             ? {
@@ -47,7 +48,7 @@ function CourierForm({ courier, onSubmit, onCancel }) {
 
     const handleSubmit = async (e) => {
         e.preventDefault()
-        const found = validate(values)
+        const found = validate(values, t)
         setErrors(found)
         if (Object.keys(found).length) return
 
@@ -69,8 +70,8 @@ function CourierForm({ courier, onSubmit, onCancel }) {
     return (
         <form onSubmit={handleSubmit} noValidate className="grid gap-4">
             <TextField
-                label="To'liq ism"
-                placeholder="Ism Familiya"
+                label={t('form.fullname')}
+                placeholder={t('form.fullnamePh')}
                 value={values.fullname}
                 onChange={change('fullname')}
                 error={!!errors.fullname}
@@ -78,26 +79,25 @@ function CourierForm({ courier, onSubmit, onCancel }) {
                 autoFocus
             />
             <TextField
-                label="Email"
+                label={t('form.email')}
                 type="email"
-                placeholder="email@example.com"
+                placeholder={t('form.emailPh')}
                 value={values.email}
                 onChange={change('email')}
                 error={!!errors.email}
                 helperText={errors.email}
             />
             <TextField
-                label="Telefon"
-                placeholder="+998 90 000 00 00"
+                label={t('form.phone')}
+                placeholder={t('form.phonePh')}
                 value={values.phone}
                 onChange={change('phone')}
                 error={!!errors.phone}
                 helperText={errors.phone}
             />
-            {/* native select: MUI menyusi dialog fokus-tuzog'i bilan to'qnashmasligi uchun */}
             <TextField
                 select
-                label="Transport"
+                label={t('form.vehicle')}
                 value={values.vehicle}
                 onChange={change('vehicle')}
                 error={!!errors.vehicle}
@@ -105,11 +105,11 @@ function CourierForm({ courier, onSubmit, onCancel }) {
                 slotProps={{ select: { native: true }, inputLabel: { shrink: true } }}
             >
                 <option value="" disabled>
-                    Transport turini tanlang
+                    {t('form.selectVehicle')}
                 </option>
                 {VEHICLES.map((v) => (
                     <option key={v.value} value={v.value}>
-                        {v.label}
+                        {t(v.labelKey)}
                     </option>
                 ))}
             </TextField>
@@ -118,7 +118,7 @@ function CourierForm({ courier, onSubmit, onCancel }) {
 
             <div className="mt-1 flex justify-end gap-3">
                 <Button variant="outlined" color="inherit" className="text-subtle" onClick={onCancel} disabled={busy}>
-                    Bekor qilish
+                    {t('form.cancel')}
                 </Button>
                 <Button
                     type="submit"
@@ -126,7 +126,7 @@ function CourierForm({ courier, onSubmit, onCancel }) {
                     disabled={busy}
                     startIcon={busy ? <CircularProgress size={16} color="inherit" /> : null}
                 >
-                    {courier ? 'Yangilash' : "Qo'shish"}
+                    {courier ? t('form.update') : t('form.save')}
                 </Button>
             </div>
         </form>
@@ -134,15 +134,16 @@ function CourierForm({ courier, onSubmit, onCancel }) {
 }
 
 function CourierFormDialog({ open, courier, onOpenChange, onSubmit }) {
+    const { t } = useTranslation()
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="max-h-[90vh] overflow-y-auto p-6 sm:max-w-lg">
                 <DialogHeader>
                     <DialogTitle className="text-lg font-bold text-night">
-                        {courier ? 'Kuryerni tahrirlash' : "Yangi kuryer qo'shish"}
+                        {courier ? t('form.editTitle') : t('form.addTitle')}
                     </DialogTitle>
                     <DialogDescription>
-                        {courier ? "Ma'lumotlarni o'zgartirib, yangilang." : "Barcha maydonlar majburiy."}
+                        {courier ? t('form.editDesc') : t('form.addDesc')}
                     </DialogDescription>
                 </DialogHeader>
                 <CourierForm

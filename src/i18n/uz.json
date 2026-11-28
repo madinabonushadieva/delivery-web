@@ -1,0 +1,166 @@
+{
+    "nav": {
+        "home": "Bosh sahifa",
+        "couriers": "Kuryerlar",
+        "login": "Kirish",
+        "logout": "Chiqish",
+        "menuOpen": "Menyuni ochish",
+        "menuClose": "Menyuni yopish",
+        "mainMenu": "Asosiy menyu",
+        "mobileMenu": "Mobil menyu",
+        "language": "Til"
+    },
+    "footer": {
+        "desc": "O'zbekistondagi eng tez yetkazish xizmati. Siz kutasiz, biz yetkazamiz.",
+        "pages": "Sahifalar",
+        "services": "Xizmatlar",
+        "contact": "Aloqa",
+        "fast": "Tez yetkazish",
+        "courier": "Kuryer xizmati",
+        "support": "24/7 qo'llab-quvvatlash",
+        "rights": "Barcha huquqlar himoyalangan."
+    },
+    "home": {
+        "heroBadge": "O'zbekiston №1 yetkazish xizmati",
+        "heroTitle1": "Tez, xavfsiz va",
+        "heroTitle2": "ishonchli yetkazish",
+        "heroText": "Kichik paketdan katta yukkacha. Kuryerlarimiz yo'lda — siz esa o'z ishingiz bilan band bo'laveringiz.",
+        "viewCouriers": "Kuryerlarni ko'rish",
+        "createAccount": "Hisob ochish",
+        "trackingTitle": "Jonli kuzatuv",
+        "trackingStatus": "Yo'lda",
+        "trackingDeliveries": "230 yetkazish",
+        "trackingCollecting": "Yig'ilmoqda",
+        "trackingEta": "~12 daqiqa",
+        "trackingDelivered": "Yetkazildi",
+        "trackingDistance": "Masofa",
+        "trackingTime": "Vaqt",
+        "stats": [
+            { "value": "12 000+", "label": "Yetkazilgan buyurtma" },
+            { "value": "98%", "label": "Mamnun mijozlar" },
+            { "value": "45 daqiqa", "label": "O'rtacha yetkazish" },
+            { "value": "24/7", "label": "Ishlash vaqti" }
+        ],
+        "whyBadge": "Nima uchun biz?",
+        "whyTitle": "Bizning afzalliklarimiz",
+        "services": [
+            {
+                "title": "Ultra tez",
+                "text": "45 daqiqada eshigingizgacha. Buyurtma kutib charchatmaydi."
+            },
+            {
+                "title": "Xavfsiz va butun",
+                "text": "Har bir yuk sug'urtalangan. Nima bersangiz, shu holatda topshiramiz."
+            },
+            {
+                "title": "Hamma joyga",
+                "text": "Shahar bo'ylab istalgan manzil. Qolganini o'zimiz topamiz."
+            },
+            {
+                "title": "Jonli aloqa",
+                "text": "Buyurtma holati haqida SMS va push-xabarnomalar."
+            }
+        ],
+        "howBadge": "Jarayon",
+        "howTitle": "Qanday ishlaydi?",
+        "steps": [
+            {
+                "title": "Buyurtma bering",
+                "text": "Nima kerakligini, qayerdan va qayerga ekanini belgilang."
+            },
+            {
+                "title": "Kuryer yo'lga chiqdi",
+                "text": "Eng yaqin, baholangan kuryer buyurtmani qabul qiladi."
+            },
+            {
+                "title": "Eshikni oching",
+                "text": "Haqiqiy vaqtda kuzating. Qo'ng'iroq bo'ldi — keldi."
+            }
+        ],
+        "ctaTitle": "Buyurtma berishga tayyormisiz?",
+        "ctaText": "Hoziroq ro'yxatdan o'ting va birinchi yetkazishda 20% chegirma oling.",
+        "ctaBtn": "Bepul ro'yxatdan o'tish"
+    },
+    "login": {
+        "welcome": "Xush kelibsiz",
+        "welcomeSub": "Hisobingizga kiring",
+        "registerTitle": "Ro'yxatdan o'tish",
+        "registerSub": "Hisob yarating va xizmatdan foydalaning",
+        "fullname": "To'liq ism",
+        "fullnamePh": "Ism Familiya",
+        "email": "Email",
+        "emailPh": "email@example.com",
+        "password": "Parol",
+        "passwordPh": "Kamida 6 belgi",
+        "showPassword": "Parolni ko'rsatish",
+        "hidePassword": "Parolni yashirish",
+        "loading": "Kuting...",
+        "loginBtn": "Kirish",
+        "registerBtn": "Ro'yxatdan o'tish",
+        "registered": "Ro'yxatdan o'tdingiz! Endi tizimga kiring.",
+        "haveAccount": "Allaqachon hisobingiz bormi?",
+        "noAccount": "Hisobingiz yo'qmi?"
+    },
+    "couriers": {
+        "badge": "Jamoa",
+        "title": "Kuryerlarimiz",
+        "text": "Yukingizni olib boradigan ishonchli jamoa.",
+        "loginRequired": "Qo'shish, tahrirlash va o'chirish uchun <link>tizimga kiring</link>.",
+        "searchLabel": "Qidirish",
+        "searchPh": "Ism bo'yicha qidirish...",
+        "vehicleFilter": "Transport",
+        "all": "Barchasi",
+        "found": "{{count}} ta kuryer topildi",
+        "new": "Yangi kuryer",
+        "loading": "Kuryerlar yuklanmoqda... (server uyg'onayotgan bo'lishi mumkin, biroz sabr)",
+        "retry": "Qayta urinish",
+        "empty": "Kuryer topilmadi.",
+        "created": "Kuryer qo'shildi",
+        "updated": "Kuryer yangilandi",
+        "deleted": "Kuryer o'chirildi"
+    },
+    "card": {
+        "edit": "Tahrirlash",
+        "delete": "O'chirish"
+    },
+    "form": {
+        "addTitle": "Yangi kuryer qo'shish",
+        "addDesc": "Barcha maydonlar majburiy.",
+        "editTitle": "Kuryerni tahrirlash",
+        "editDesc": "Ma'lumotlarni o'zgartirib, yangilang.",
+        "fullname": "To'liq ism",
+        "fullnamePh": "Ism Familiya",
+        "email": "Email",
+        "emailPh": "email@example.com",
+        "phone": "Telefon",
+        "phonePh": "+998 90 000 00 00",
+        "vehicle": "Transport",
+        "selectVehicle": "Transport turini tanlang",
+        "cancel": "Bekor qilish",
+        "save": "Qo'shish",
+        "update": "Yangilash",
+        "errName": "Ism kamida 2 ta belgi bo'lsin",
+        "errEmail": "Email noto'g'ri",
+        "errPhone": "Telefon raqami noto'g'ri",
+        "errVehicle": "Transport turini tanlang"
+    },
+    "delete": {
+        "title": "Kuryerni o'chirish",
+        "text": "<b>{{name}}</b> ro'yxatdan butunlay o'chiriladi. Bu amalni qaytarib bo'lmaydi.",
+        "cancel": "Bekor qilish",
+        "confirm": "Ha, o'chirish"
+    },
+    "notfound": {
+        "title": "Sahifa topilmadi",
+        "text": "Siz izlagan sahifa mavjud emas yoki ko'chirilgan.",
+        "back": "Bosh sahifaga qaytish"
+    },
+    "vehicle": {
+        "bike": "Velosiped",
+        "scooter": "Skuter",
+        "motorcycle": "Motosikl",
+        "car": "Mashina",
+        "foot": "Piyoda",
+        "unknown": "Noma'lum"
+    }
+}

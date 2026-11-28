@@ -3,6 +3,7 @@ import Button from '@mui/material/Button'
 import Alert from '@mui/material/Alert'
 import CircularProgress from '@mui/material/CircularProgress'
 import { Trash2 } from 'lucide-react'
+import { useTranslation, Trans } from 'react-i18next'
 import {
     Dialog,
     DialogContent,
@@ -14,6 +15,7 @@ import {
 import { errorText } from '../api.js'
 
 function DeleteDialog({ courierName, onConfirm }) {
+    const { t } = useTranslation()
     const [open, setOpen] = useState(false)
     const [busy, setBusy] = useState(false)
     const [error, setError] = useState('')
@@ -47,7 +49,7 @@ function DeleteDialog({ courierName, onConfirm }) {
                 startIcon={<Trash2 className="size-4" />}
                 onClick={() => setOpen(true)}
             >
-                O'chirish
+                {t('card.delete')}
             </Button>
 
             <Dialog open={open} onOpenChange={handleOpenChange}>
@@ -57,11 +59,14 @@ function DeleteDialog({ courierName, onConfirm }) {
                             <Trash2 className="size-7" />
                         </div>
                         <DialogTitle className="text-center text-lg font-bold text-night">
-                            Kuryerni o'chirish
+                            {t('delete.title')}
                         </DialogTitle>
                         <DialogDescription className="text-center">
-                            <b className="text-ink">{courierName}</b> ro'yxatdan butunlay o'chiriladi.
-                            Bu amalni qaytarib bo'lmaydi.
+                            <Trans
+                                i18nKey="delete.text"
+                                values={{ name: courierName }}
+                                components={{ b: <b className="text-ink" /> }}
+                            />
                         </DialogDescription>
                     </DialogHeader>
 
@@ -75,7 +80,7 @@ function DeleteDialog({ courierName, onConfirm }) {
                             disabled={busy}
                             onClick={() => handleOpenChange(false)}
                         >
-                            Bekor qilish
+                            {t('delete.cancel')}
                         </Button>
                         <Button
                             variant="contained"
@@ -85,7 +90,7 @@ function DeleteDialog({ courierName, onConfirm }) {
                             onClick={handleConfirm}
                             startIcon={busy ? <CircularProgress size={16} color="inherit" /> : null}
                         >
-                            Ha, o'chirish
+                            {t('delete.confirm')}
                         </Button>
                     </DialogFooter>
                 </DialogContent>
