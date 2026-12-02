@@ -56,7 +56,7 @@ function Navbar() {
 
     const links = [
         { to: '/', label: t('nav.home'), end: true },
-        { to: '/couriers', label: t('nav.couriers') },
+        { to: '/couriers', label: t('nav.dashboard') },
     ]
 
     const linkClass = ({ isActive }) =>

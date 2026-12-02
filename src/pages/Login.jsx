@@ -9,7 +9,7 @@ import CircularProgress from '@mui/material/CircularProgress'
 import { Bike, Eye, EyeOff } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { login, register } from '../services/authService.js'
-import { errorText } from '../api.js'
+import { errorText } from '../api/axios.js'
 import { useAuth } from '../auth.jsx'
 
 function Login() {

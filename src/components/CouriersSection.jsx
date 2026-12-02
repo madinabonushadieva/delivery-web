@@ -3,25 +3,26 @@ import { Link } from 'react-router-dom'
 import Button from '@mui/material/Button'
 import Alert from '@mui/material/Alert'
 import Snackbar from '@mui/material/Snackbar'
+import CircularProgress from '@mui/material/CircularProgress'
 import { Lock, Plus, RefreshCw, Search, Users } from 'lucide-react'
 import { useTranslation, Trans } from 'react-i18next'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Skeleton } from '@/components/ui/skeleton'
 import { VEHICLES } from '@/lib/vehicles'
 import { useAuth } from '../auth.jsx'
-import { errorText } from '../api.js'
+import { errorText } from '../api/axios.js'
 import {
     getCouriers,
     createCourier,
     updateCourier,
     deleteCourier,
 } from '../services/courierService.js'
-import PageBanner from '../components/PageBanner.jsx'
-import CourierCard from '../components/CourierCard.jsx'
-import CourierFormDialog from '../components/CourierFormDialog.jsx'
+import PageBanner from './PageBanner.jsx'
+import CourierCard from './CourierCard.jsx'
+import CourierFormDialog from './CourierFormDialog.jsx'
+import ConfirmDialog from './ConfirmDialog.jsx'
 
-function Couriers() {
+function CouriersSection() {
     const { t } = useTranslation()
     const { token } = useAuth()
     const [couriers, setCouriers] = useState([])
@@ -30,6 +31,9 @@ function Couriers() {
     const [search, setSearch] = useState('')
     const [vehicle, setVehicle] = useState('')
     const [form, setForm] = useState({ open: false, courier: null })
+    const [confirm, setConfirm] = useState(null)
+    const [confirmBusy, setConfirmBusy] = useState(false)
+    const [confirmError, setConfirmError] = useState('')
     const [toast, setToast] = useState('')
 
     const load = useCallback(async () => {
@@ -59,10 +63,20 @@ function Couriers() {
         await load()
     }
 
-    async function handleDelete(id) {
-        await deleteCourier(id)
-        setCouriers((prev) => prev.filter((c) => c._id !== id))
-        setToast(t('couriers.deleted'))
+    async function handleConfirmDelete() {
+        if (!confirm) return
+        setConfirmBusy(true)
+        setConfirmError('')
+        try {
+            await deleteCourier(confirm._id)
+            setCouriers((prev) => prev.filter((c) => c._id !== confirm._id))
+            setConfirm(null)
+            setToast(t('couriers.deleted'))
+        } catch (err) {
+            setConfirmError(errorText(err))
+        } finally {
+            setConfirmBusy(false)
+        }
     }
 
     const filtered = useMemo(() => {
@@ -75,7 +89,7 @@ function Couriers() {
     }, [couriers, search, vehicle])
 
     return (
-        <div className="min-h-screen bg-cream">
+        <div>
             <PageBanner
                 badge={t('couriers.badge')}
                 title={t('couriers.title')}
@@ -149,14 +163,9 @@ function Couriers() {
                 </div>
 
                 {loading && (
-                    <>
-                        <p className="mb-4 text-sm text-subtle">{t('couriers.loading')}</p>
-                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true">
-                            {Array.from({ length: 6 }, (_, i) => (
-                                <Skeleton key={i} className="h-[210px] rounded-2xl" />
-                            ))}
-                        </div>
-                    </>
+                    <div className="flex justify-center py-20" aria-busy="true">
+                        <CircularProgress />
+                    </div>
                 )}
 
                 {error && (
@@ -195,7 +204,7 @@ function Couriers() {
                                 key={c._id}
                                 courier={c}
                                 onEdit={token ? (courier) => setForm({ open: true, courier }) : undefined}
-                                onDelete={token ? handleDelete : undefined}
+                                onDelete={token ? setConfirm : undefined}
                             />
                         ))}
                     </div>
@@ -207,6 +216,24 @@ function Couriers() {
                 courier={form.courier}
                 onOpenChange={(open) => setForm((f) => ({ ...f, open }))}
                 onSubmit={handleSave}
+            />
+
+            <ConfirmDialog
+                open={!!confirm}
+                title={t('delete.title')}
+                text={
+                    confirm ? (
+                        <Trans
+                            i18nKey="delete.text"
+                            values={{ name: confirm.fullname }}
+                            components={{ b: <b className="text-ink" /> }}
+                        />
+                    ) : null
+                }
+                onConfirm={handleConfirmDelete}
+                onClose={() => setConfirm(null)}
+                busy={confirmBusy}
+                error={confirmError}
             />
 
             <Snackbar
@@ -223,4 +250,4 @@ function Couriers() {
     )
 }
 
-export default Couriers
+export default CouriersSection

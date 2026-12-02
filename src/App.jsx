@@ -5,7 +5,7 @@ import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 
 const Home = lazy(() => import('./pages/Home.jsx'))
-const Couriers = lazy(() => import('./pages/Couriers.jsx'))
+const Dashboard = lazy(() => import('./pages/Dashboard.jsx'))
 const Login = lazy(() => import('./pages/Login.jsx'))
 const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 
@@ -23,7 +23,7 @@ function App() {
                 >
                     <Routes>
                         <Route path="/" element={<Home />} />
-                        <Route path="/couriers" element={<Couriers />} />
+                        <Route path="/couriers" element={<Dashboard />} />
                         <Route path="/login" element={<Login />} />
                         <Route path="*" element={<NotFound />} />
                     </Routes>

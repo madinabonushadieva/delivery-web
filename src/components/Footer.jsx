@@ -51,7 +51,7 @@ function Footer() {
                     <ul className="space-y-2.5 text-sm text-sand">
                         <li className="flex items-center gap-2"><Phone className="size-4" /> +998 90 123 45 67</li>
                         <li className="flex items-center gap-2"><Mail className="size-4" /> info@delivery.uz</li>
-                        <li className="flex items-center gap-2"><MapPin className="size-4" /> Toshkent, O'zbekiston</li>
+                        <li className="flex items-center gap-2"><MapPin className="size-4" /> {t('footer.address')}</li>
                     </ul>
                 </div>
             </div>

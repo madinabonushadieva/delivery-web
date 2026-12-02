@@ -1,7 +1,5 @@
 import { Bike, Car, Footprints, Package } from 'lucide-react'
 
-// value: API dan kelgan qiymat (o'zgarmas)
-// labelKey: i18n kaliti (vehicle.bike, vehicle.scooter, ...)
 export const VEHICLES = [
     { value: 'bike',       labelKey: 'vehicle.bike',       icon: Bike,       badge: 'bg-green-50 text-green-700' },
     { value: 'scooter',    labelKey: 'vehicle.scooter',    icon: Car,        badge: 'bg-orange-50 text-orange-700' },

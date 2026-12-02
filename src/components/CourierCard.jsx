@@ -1,11 +1,10 @@
 import Button from '@mui/material/Button'
-import { Mail, Pencil, Phone } from 'lucide-react'
+import { Mail, Pencil, Phone, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { getVehicle } from '@/lib/vehicles'
 import { cn } from '@/lib/utils'
-import DeleteDialog from './DeleteDialog.jsx'
 
 function CourierCard({ courier, onEdit, onDelete }) {
     const { t } = useTranslation()
@@ -53,10 +52,16 @@ function CourierCard({ courier, onEdit, onDelete }) {
                         </Button>
                     )}
                     {onDelete && (
-                        <DeleteDialog
-                            courierName={courier.fullname}
-                            onConfirm={() => onDelete(courier._id)}
-                        />
+                        <Button
+                            variant="outlined"
+                            color="error"
+                            fullWidth
+                            size="small"
+                            startIcon={<Trash2 className="size-4" />}
+                            onClick={() => onDelete(courier)}
+                        >
+                            {t('card.delete')}
+                        </Button>
                     )}
                 </CardFooter>
             )}

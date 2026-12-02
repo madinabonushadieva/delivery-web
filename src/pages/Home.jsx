@@ -29,7 +29,6 @@ function Home() {
 
     return (
         <>
-            {/* HERO */}
             <section className="relative overflow-hidden bg-night py-24 lg:py-32">
                 <div className="pointer-events-none absolute -left-40 -top-40 size-[500px] rounded-full bg-brand/10 blur-3xl" />
                 <div className="pointer-events-none absolute -bottom-20 -right-20 size-[400px] rounded-full bg-brand/5 blur-3xl" />
@@ -64,7 +63,6 @@ function Home() {
                         </div>
                     </div>
 
-                    {/* tracking karta */}
                     <div className="relative flex justify-center">
                         <div className="w-[300px] animate-bob rounded-3xl bg-white/5 p-6 shadow-2xl ring-1 ring-white/10 backdrop-blur-sm">
                             <div className="mb-5 flex items-center justify-between">
@@ -115,7 +113,6 @@ function Home() {
                 </div>
             </section>
 
-            {/* STATISTIKA */}
             <section className="border-b border-line bg-white py-10">
                 <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-6 px-5 lg:grid-cols-4">
                     {stats.map((s) => (
@@ -127,7 +124,6 @@ function Home() {
                 </div>
             </section>
 
-            {/* XIZMATLAR */}
             <section className="py-20">
                 <div className="mx-auto max-w-[1200px] px-5">
                     <div className="mb-12 text-center">
@@ -156,7 +152,6 @@ function Home() {
                 </div>
             </section>
 
-            {/* QANDAY ISHLAYDI */}
             <section className="bg-night py-20">
                 <div className="mx-auto max-w-[1200px] px-5">
                     <div className="mb-12 text-center">
@@ -180,7 +175,6 @@ function Home() {
                 </div>
             </section>
 
-            {/* CTA */}
             <section className="bg-gradient-to-r from-brand to-brand-dark py-16">
                 <div className="mx-auto max-w-[1200px] px-5 text-center">
                     <h2 className="mb-3 text-4xl font-extrabold text-white">{t('home.ctaTitle')}</h2>

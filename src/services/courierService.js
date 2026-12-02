@@ -1,4 +1,4 @@
-import { http } from '../api.js'
+import { http } from '../api/axios.js'
 
 export const getCouriers = async () => {
     const { data } = await http.get('/couriers')

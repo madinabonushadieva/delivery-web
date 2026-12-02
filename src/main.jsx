@@ -14,7 +14,7 @@ createRoot(document.getElementById('root')).render(
         <StyledEngineProvider enableCssLayer>
             <GlobalStyles styles="@layer theme, base, mui, components, utilities;" />
             <ThemeProvider theme={theme}>
-                <BrowserRouter>
+                <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
                     <AuthProvider>
                         <App />
                     </AuthProvider>

@@ -1,4 +1,4 @@
-import { http } from '../api.js'
+import { http } from '../api/axios.js'
 
 export const login = async ({ email, password }) =>
     (await http.post('/login', { email, password })).data

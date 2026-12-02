@@ -1,10 +1,5 @@
 import { createTheme } from '@mui/material/styles'
 
-/*
- * Material UI temasi. Ranglar index.css dagi CSS o'zgaruvchilariga (var(--brand) ...)
- * ulangan, shuning uchun Tailwind, shadcn/ui va MUI bir xil paletdan foydalanadi.
- * Faqat `palette` hex talab qiladi (MUI kontrast hisoblaydi).
- */
 const theme = createTheme({
     palette: {
         primary: { main: '#ff6b1a', dark: '#e55a0d', contrastText: '#ffffff' },

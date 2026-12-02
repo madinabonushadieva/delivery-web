@@ -24,7 +24,6 @@ i18n.use(initReactI18next).init({
 
 document.documentElement.lang = i18n.language
 
-/** Tilni almashtirish: i18n + localStorage + <html lang> */
 export function setLanguage(lng) {
     if (!LANGS.includes(lng)) return
     i18n.changeLanguage(lng)

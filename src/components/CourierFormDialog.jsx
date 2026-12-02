@@ -3,16 +3,12 @@ import Button from '@mui/material/Button'
 import TextField from '@mui/material/TextField'
 import Alert from '@mui/material/Alert'
 import CircularProgress from '@mui/material/CircularProgress'
+import Dialog from '@mui/material/Dialog'
+import DialogTitle from '@mui/material/DialogTitle'
+import DialogContent from '@mui/material/DialogContent'
 import { useTranslation } from 'react-i18next'
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogHeader,
-    DialogTitle,
-} from '@/components/ui/dialog'
 import { VEHICLES } from '@/lib/vehicles'
-import { errorText } from '../api.js'
+import { errorText } from '../api/axios.js'
 
 const EMPTY = { fullname: '', email: '', phone: '', vehicle: '' }
 
@@ -136,17 +132,16 @@ function CourierForm({ courier, onSubmit, onCancel }) {
 function CourierFormDialog({ open, courier, onOpenChange, onSubmit }) {
     const { t } = useTranslation()
     return (
-        <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="max-h-[90vh] overflow-y-auto p-6 sm:max-w-lg">
-                <DialogHeader>
-                    <DialogTitle className="text-lg font-bold text-night">
-                        {courier ? t('form.editTitle') : t('form.addTitle')}
-                    </DialogTitle>
-                    <DialogDescription>
-                        {courier ? t('form.editDesc') : t('form.addDesc')}
-                    </DialogDescription>
-                </DialogHeader>
+        <Dialog open={open} onClose={() => onOpenChange(false)} maxWidth="sm" fullWidth>
+            <DialogTitle sx={{ fontWeight: 700, pb: 0 }}>
+                {courier ? t('form.editTitle') : t('form.addTitle')}
+            </DialogTitle>
+            <DialogContent>
+                <p className="mb-4 text-sm text-subtle">
+                    {courier ? t('form.editDesc') : t('form.addDesc')}
+                </p>
                 <CourierForm
+                    key={`${open}-${courier?._id || 'new'}`}
                     courier={courier}
                     onSubmit={onSubmit}
                     onCancel={() => onOpenChange(false)}

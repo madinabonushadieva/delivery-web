@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { AUTH_EXPIRED_EVENT, TOKEN_KEY } from './api.js'
+import { AUTH_EXPIRED_EVENT, TOKEN_KEY } from './api/axios.js'
 
 const AuthContext = createContext(null)
 
@@ -16,7 +16,6 @@ export function AuthProvider({ children }) {
         setToken(null)
     }, [])
 
-    // axios interceptor 401 olganda shu hodisani yuboradi
     useEffect(() => {
         window.addEventListener(AUTH_EXPIRED_EVENT, logout)
         return () => window.removeEventListener(AUTH_EXPIRED_EVENT, logout)
